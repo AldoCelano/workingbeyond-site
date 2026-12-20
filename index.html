@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Working Beyond | Ing. Aldo Celano &mdash; Controllo Predittivo di Cantiere</title>
+  <meta name="description" content="Working Beyond mette in relazione computo metrico e cronoprogramma per l'esame predittivo dell'andamento dei lavori a supporto di capocantiere, impresa, DL e committenza.">
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-2: #1F4E78;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #CBD5E1;
+      --surface: #F8FAFC;
+      --white: #FFFFFF;
+      --accent-crit: #991B1B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--white); line-height: 1.58; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.97); border-bottom: 2px solid var(--navy); }
+    .nav-wrap { display: flex; justify-content: space-between; align-items: center; height: 70px; gap: 20px; }
+    .brand img { height: 42px; display: block; }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--ink); font-size: 0.9rem; font-weight: 600; transition: color 0.15s; }
+    nav a:hover { color: var(--navy); }
+    .hero { padding: 48px 0 46px; border-bottom: 1px solid var(--border); background: var(--white); }
+    .eyebrow { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.85px; text-transform: uppercase; color: var(--navy); border: 1px solid var(--navy); padding: 4px 12px; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.14; color: var(--navy); max-width: 820px; margin-bottom: 12px; }
+    .hero p.lead { font-size: 1.08rem; color: var(--muted); max-width: 800px; margin-bottom: 26px; }
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 28px; }
+    .pillar { border: 1px solid var(--border); border-top: 3.5px solid var(--navy); background: var(--white); padding: 18px 16px; text-align: center; }
+    .pillar svg { width: 100%; max-width: 190px; height: 96px; display: block; margin: 0 auto 10px auto; }
+    .pillar .p-num { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.6px; color: var(--navy); text-transform: uppercase; border: 1px solid var(--border); background: #F1F5F9; padding: 2px 8px; margin-bottom: 6px; }
+    .pillar h3 { font-size: 1.08rem; color: var(--navy); margin-bottom: 6px; }
+    .pillar p { font-size: 0.9rem; color: var(--muted); }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .btn-primary { background: var(--navy); color: var(--white); padding: 11px 22px; text-decoration: none; font-weight: 600; font-size: 0.93rem; border: 1px solid var(--navy); }
+    .btn-primary:hover { background: var(--navy-2); }
+    .btn-outline { background: var(--white); color: var(--navy); padding: 11px 22px; text-decoration: none; font-weight: 600; font-size: 0.93rem; border: 1px solid var(--navy); }
+    .btn-outline:hover { background: var(--surface); }
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .kpi { border: 1px solid var(--border); border-top: 3px solid var(--navy); padding: 16px 14px; background: var(--white); }
+    .kpi .k-lbl { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi .k-val { font-size: 1.35rem; font-weight: 700; color: var(--ink); margin-top: 5px; }
+    .kpi .k-sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    section.alt { background: var(--surface); }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2 { font-size: 1.65rem; color: var(--navy); margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); max-width: 780px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--navy); padding: 20px; }
+    .card h3 { color: var(--navy); font-size: 1.08rem; margin-bottom: 8px; }
+    .card ul { margin-left: 18px; color: var(--ink); font-size: 0.91rem; }
+    .card li { margin-bottom: 5px; }
+    .part-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--white); background: var(--navy); padding: 2px 8px; margin-bottom: 8px; }
+    .note-box { border: 1px solid var(--border); border-left: 4px solid var(--navy); background: var(--surface); padding: 14px 18px; margin-top: 18px; font-size: 0.92rem; }
+    .menu-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
+    .menu-tab { border: 1px solid var(--border); background: var(--white); padding: 11px 10px; text-align: left; cursor: pointer; font-family: inherit; transition: border-color 0.15s; }
+    .menu-tab.active { border-color: var(--navy); border-top: 3px solid var(--navy); }
+    .menu-tab strong { display: block; color: var(--navy); font-size: 0.84rem; }
+    .menu-tab span { font-size: 0.74rem; color: var(--muted); }
+    .menu-panel { border: 1px solid var(--border); background: var(--white); padding: 20px; }
+    .menu-panel h3 { color: var(--navy); margin-bottom: 10px; }
+    .menu-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; list-style: none; }
+    .menu-list li { border-left: 3px solid var(--navy); padding: 6px 12px; background: var(--surface); font-size: 0.89rem; }
+    .tbl-wrap { overflow-x: auto; }
+    table.data-tbl { width: 100%; border-collapse: collapse; background: var(--white); font-size: 0.88rem; }
+    table.data-tbl th { background: var(--navy); color: var(--white); text-align: left; padding: 9px 11px; font-weight: 600; white-space: nowrap; }
+    table.data-tbl th.num, table.data-tbl td.num { text-align: right; white-space: nowrap; }
+    table.data-tbl td { border: 1px solid var(--border); padding: 9px 11px; vertical-align: top; }
+    table.data-tbl tr:nth-child(even) td { background: #F8FAFC; }
+    .ok { color: var(--navy); font-weight: 700; }
+    .gallery-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 20px; }
+    .fig { border: 1px solid var(--border); background: var(--white); padding: 10px; }
+    .fig img { width: 100%; max-height: 360px; object-fit: contain; display: block; margin: 0 auto; background: var(--white); border-bottom: 1px solid #E2E8F0; padding-bottom: 8px; }
+    .fig figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+    .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: start; }
+    .contact-card { border: 1px solid var(--border); border-left: 4px solid var(--navy); background: var(--white); padding: 22px; }
+    footer { background: var(--navy); color: #E2E8F0; padding: 24px 0; font-size: 0.84rem; }
+    footer a { color: #FFFFFF; font-weight: 600; text-decoration: underline; }
+    footer .art13 { margin-top: 9px; font-size: 0.78rem; color: #CBD5E1; font-style: italic; }
+    @media (max-width: 900px) {
+      .pillars, .kpi-strip, .grid-2, .grid-3, .gallery-2, .contact-grid, .menu-list { grid-template-columns: 1fr; }
+      .menu-tabs { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a class="brand" href="#top"><img src="img/logo_working_beyond_print.png" alt="Working Beyond"></a>
+    <nav>
+      <a href="#metodo">Metodologia</a>
+      <a href="#flowline">Flowline &amp; Liv. 4</a>
+      <a href="#due-parti">Documenti 2 Parti</a>
+      <a href="#suite">Mappa Suite</a>
+      <a href="#casi-studio">Esempi Reali</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Project Planner &middot; Edizione 2026</div>
+      <h1>Controllo Predittivo di Cantiere</h1>
+      <p class="lead">
+        <strong>Working Beyond</strong> genera i documenti a supporto della gestione del cantiere. Nella pratica, mette in relazione <strong>computo metrico</strong> e <strong>cronoprogramma</strong> per l&rsquo;esame predittivo dell&rsquo;andamento dei lavori a supporto delle decisioni di capocantiere e direzione.
+      </p>
+
+      <div class="pillars">
+        <div class="pillar">
+          <svg viewBox="0 0 160 88" xmlns="http://www.w3.org/2000/svg" aria-label="Cantiere reale">
+            <line x1="10" y1="78" x2="150" y2="78" stroke="#1B365D" stroke-width="2"/>
+            <rect x="24" y="34" width="54" height="44" fill="#F8FAFC" stroke="#1B365D" stroke-width="1.8"/>
+            <line x1="24" y1="49" x2="78" y2="49" stroke="#94A3B8" stroke-width="1.1"/>
+            <line x1="24" y1="63" x2="78" y2="63" stroke="#94A3B8" stroke-width="1.1"/>
+            <rect x="32" y="39" width="10" height="7" fill="#CBD5E1"/>
+            <rect x="46" y="39" width="10" height="7" fill="#1B365D"/>
+            <rect x="60" y="39" width="10" height="7" fill="#CBD5E1"/>
+            <rect x="32" y="53" width="10" height="7" fill="#1B365D"/>
+            <rect x="46" y="53" width="10" height="7" fill="#CBD5E1"/>
+            <rect x="60" y="53" width="10" height="7" fill="#1B365D"/>
+            <rect x="46" y="67" width="10" height="11" fill="#1B365D"/>
+            <line x1="112" y1="14" x2="112" y2="78" stroke="#1B365D" stroke-width="2.2"/>
+            <line x1="120" y1="14" x2="120" y2="78" stroke="#1B365D" stroke-width="1.6"/>
+            <line x1="112" y1="24" x2="120" y2="32" stroke="#1B365D" stroke-width="1.1"/>
+            <line x1="120" y1="32" x2="112" y2="40" stroke="#1B365D" stroke-width="1.1"/>
+            <line x1="112" y1="48" x2="120" y2="56" stroke="#1B365D" stroke-width="1.1"/>
+            <line x1="120" y1="56" x2="112" y2="64" stroke="#1B365D" stroke-width="1.1"/>
+            <line x1="68" y1="16" x2="146" y2="16" stroke="#1B365D" stroke-width="2.4"/>
+            <line x1="116" y1="7" x2="72" y2="16" stroke="#1B365D" stroke-width="1.1"/>
+            <line x1="116" y1="7" x2="142" y2="16" stroke="#1B365D" stroke-width="1.1"/>
+            <line x1="116" y1="7" x2="116" y2="16" stroke="#1B365D" stroke-width="1.6"/>
+            <rect x="136" y="16" width="10" height="8" fill="#1B365D"/>
+            <line x1="88" y1="16" x2="88" y2="36" stroke="#1B365D" stroke-width="1.2" stroke-dasharray="2,2"/>
+            <rect x="81" y="36" width="14" height="8" fill="#1F4E78" stroke="#1B365D" stroke-width="1"/>
+            <path d="M128 78 A9 9 0 0 1 146 78 Z" fill="#E2E8F0" stroke="#1B365D" stroke-width="1.3"/>
+            <line x1="126" y1="78" x2="148" y2="78" stroke="#1B365D" stroke-width="1.6"/>
+          </svg>
+          <div class="p-num">1 &middot; Il Contesto</div>
+          <h3>Parliamo di cantieri</h3>
+          <p>Opere edili e impianti organizzati per <strong>Piani, Lotti reali e numero di operai</strong>, seguendo la logica costruttiva <strong>UNI&nbsp;8290&#8209;1</strong>.</p>
+        </div>
+
+        <div class="pillar">
+          <svg viewBox="0 0 160 88" xmlns="http://www.w3.org/2000/svg" aria-label="Correlazione CME e Cronoprogramma">
+            <rect x="12" y="14" width="52" height="58" rx="2" fill="#F8FAFC" stroke="#1B365D" stroke-width="1.8"/>
+            <rect x="12" y="14" width="52" height="14" fill="#1B365D"/>
+            <text x="38" y="24" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.2" font-weight="700" fill="#FFFFFF">CME (&euro;)</text>
+            <line x1="19" y1="36" x2="57" y2="36" stroke="#94A3B8" stroke-width="1.6"/>
+            <line x1="19" y1="45" x2="57" y2="45" stroke="#94A3B8" stroke-width="1.6"/>
+            <line x1="19" y1="54" x2="48" y2="54" stroke="#94A3B8" stroke-width="1.6"/>
+            <text x="38" y="67" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" font-weight="700" fill="#1B365D">0,00 &euro;</text>
+            <line x1="68" y1="38" x2="92" y2="38" stroke="#1B365D" stroke-width="1.8"/>
+            <polygon points="92,38 86,34 86,42" fill="#1B365D"/>
+            <line x1="92" y1="48" x2="68" y2="48" stroke="#1B365D" stroke-width="1.8"/>
+            <polygon points="68,48 74,44 74,52" fill="#1B365D"/>
+            <rect x="96" y="14" width="52" height="58" rx="2" fill="#F8FAFC" stroke="#1B365D" stroke-width="1.8"/>
+            <rect x="96" y="14" width="52" height="14" fill="#1B365D"/>
+            <text x="122" y="24" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.2" font-weight="700" fill="#FFFFFF">CRONO</text>
+            <rect x="103" y="34" width="18" height="6" fill="#1B365D"/>
+            <rect x="115" y="44" width="22" height="6" fill="#1F4E78"/>
+            <rect x="124" y="54" width="18" height="6" fill="#991B1B"/>
+            <line x1="103" y1="67" x2="142" y2="67" stroke="#94A3B8" stroke-width="1.2"/>
+            <text x="80" y="82" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7" font-weight="700" fill="#475569">ECONOMIA &harr; TEMPI</text>
+          </svg>
+          <div class="p-num">2 &middot; Il Metodo</div>
+          <h3>Mettiamo in relazione CME e tempi</h3>
+          <p>Ogni euro del computo metrico &egrave; agganciato a un&rsquo;attivit&agrave;, una data e una durata: <strong>quadratura esatta a 0,00 &euro;</strong>.</p>
+        </div>
+
+        <div class="pillar">
+          <svg viewBox="0 0 160 88" xmlns="http://www.w3.org/2000/svg" aria-label="Controllo andamento cantiere">
+            <rect x="20" y="12" width="120" height="44" rx="2" fill="#F8FAFC" stroke="#1B365D" stroke-width="1.6"/>
+            <line x1="28" y1="48" x2="132" y2="48" stroke="#CBD5E1" stroke-width="1"/>
+            <line x1="28" y1="36" x2="132" y2="36" stroke="#E2E8F0" stroke-width="0.8"/>
+            <line x1="28" y1="24" x2="132" y2="24" stroke="#E2E8F0" stroke-width="0.8"/>
+            <rect x="34" y="38" width="12" height="10" fill="#CBD5E1"/>
+            <rect x="54" y="31" width="12" height="17" fill="#CBD5E1"/>
+            <rect x="74" y="25" width="12" height="23" fill="#CBD5E1"/>
+            <rect x="94" y="20" width="12" height="28" fill="#CBD5E1"/>
+            <rect x="114" y="17" width="12" height="31" fill="#CBD5E1"/>
+            <path d="M32 48 C54 47, 68 32, 92 24 C108 19, 120 17, 130 16" fill="none" stroke="#1B365D" stroke-width="2.2"/>
+            <circle cx="92" cy="24" r="3" fill="#991B1B"/>
+            <line x1="40" y1="56" x2="26" y2="66" stroke="#64748B" stroke-width="1"/>
+            <line x1="66" y1="56" x2="62" y2="66" stroke="#64748B" stroke-width="1"/>
+            <line x1="94" y1="56" x2="98" y2="66" stroke="#64748B" stroke-width="1"/>
+            <line x1="120" y1="56" x2="134" y2="66" stroke="#64748B" stroke-width="1"/>
+            <rect x="8" y="66" width="36" height="14" rx="2" fill="#1B365D"/>
+            <text x="26" y="75.5" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.1" font-weight="700" fill="#FFFFFF">Capocant.</text>
+            <rect x="46" y="66" width="32" height="14" rx="2" fill="#1B365D"/>
+            <text x="62" y="75.5" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.1" font-weight="700" fill="#FFFFFF">Impresa</text>
+            <rect x="80" y="66" width="36" height="14" rx="2" fill="#1B365D"/>
+            <text x="98" y="75.5" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.1" font-weight="700" fill="#FFFFFF">Dir. Lavori</text>
+            <rect x="118" y="66" width="34" height="14" rx="2" fill="#1B365D"/>
+            <text x="135" y="75.5" text-anchor="middle" font-family="Segoe UI, Arial" font-size="6.1" font-weight="700" fill="#FFFFFF">Committ.</text>
+          </svg>
+          <div class="p-num">3 &middot; Il Supporto</div>
+          <h3>Controlliamo l&rsquo;andamento lavori</h3>
+          <p>Siamo il supporto operativo di <strong>Capocantiere, Impresa, Direzione Lavori e Committenza</strong> dall&rsquo;avvio fino alla chiusura opere.</p>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn-primary" href="#casi-studio">Esplora gli Esempi Reali</a>
+        <a class="btn-outline" href="docs/Brochure_WorkingBeyond_Colleghi_2026.pdf">Scarica Brochure Completa (PDF 8 Pag.)</a>
+        <a class="btn-outline" href="docs/Guida_Utilizzo_ExcelSuite_WorkingBeyond.pdf">Guida all&rsquo;Utilizzo &amp; Menu (PDF)</a>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi"><div class="k-lbl">Quadratura Contabile</div><div class="k-val">0,00 &euro;</div><div class="k-sub">CME vs Crono vs SAL</div></div>
+        <div class="kpi"><div class="k-lbl">Piattaforma</div><div class="k-val">100% Excel / Project</div><div class="k-sub">VBA offline, grafici nativi</div></div>
+        <div class="kpi"><div class="k-lbl">Profili &amp; Audit</div><div class="k-val">10 UNI / DCMA</div><div class="k-sub">14 criteri oggettivi</div></div>
+        <div class="kpi"><div class="k-lbl">Diagrammi Esecutivi</div><div class="k-val">A3 Automatico</div><div class="k-sub">Categorie, Piani, Liv. 3 e Liv. 4 Zone</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metodo" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Metodologia a 2 Strati: Poco Opinabile e Difendibile</h2>
+        <p>Uniamo la realt&agrave; tecnico-costruttiva dei cantieri italiani con gli standard internazionali di Project Control, integrando i vari documenti contrattuali (<strong>.xpwe XML / Excel, .mpp</strong>) in un unico sistema di facile utilizzo.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Strato 1 &mdash; Generatore Costruttivo Italiano</h3>
+          <ul>
+            <li><strong>Matrice Universale <code>SOA &rarr; UNI 8290-1 &rarr; Fasi 1..7</code>:</strong> trasforma le categorie SOA del computo in sequenze tecnologiche coerenti.</li>
+            <li><strong>10 Profili Tipologici (P1&ndash;P10):</strong> Restauro Vincolato, Antincendio, Edifici Storici, Nuova Costruzione OG1, NZEB/LEED, Sanit&agrave;/Scuole, Bonifiche OG12, Strade OG3, Idraulica OG8.</li>
+            <li><strong>Vincoli di Sicurezza PSC (D.Lgs. 81/08 All. XV):</strong> precedenze obbligatorie non interferenti e limiti presenze/zona.</li>
+            <li><strong>Geolocalizzazione Piani da CME &amp; Rese DEI:</strong> sfrutta i Piani del computo e le rese editabili in <code>usrMatrice_SOA_Sequenze.xlsx</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Strato 2 &mdash; Motore Certificato PMI &amp; DCMA 14-Point</h3>
+          <ul>
+            <li><strong>UNI ISO 21500 / 21502:2021:</strong> WBS gerarchica, Work Package e quadratura economica certificata a <code>0,00 &euro;</code>.</li>
+            <li><strong>PMI Practice Standard for Scheduling:</strong> Forward/Backward Pass su legami FS/SS/FF/SF, Lead/Lag, Total/Free Float e rilevamento loop circolari.</li>
+            <li><strong>Audit DCMA 14-Point:</strong> verifica automatica di Open Ends, High Duration (&gt; 44 gg), High Float, Critical Path Test (+600 gg), CPLI e BEI.</li>
+            <li><strong>Analisi Stocastica &amp; Resilienza:</strong> Monte Carlo PERT-Beta (1.000 iterazioni), PageRank <em>PR(i)</em> e Linearizzazione SAL.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flowline">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Motore Flowline, Livello 3 / Livello 4 &amp; Grafici Nativi Excel</h2>
+        <p>Dalla data dell&rsquo;ultimo SAL la suite isola automaticamente il <strong>residuo a finire</strong> e pianifica le lavorazioni con continuit&agrave; degli <strong>operai per categoria SOA</strong> secondo la sequenza normativa <strong>UNI 8290-1</strong>.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Livello 3 (Sintesi Esecutiva)</h3>
+          <ul>
+            <li>Aggregazione per macro-categoria SOA e Piano / Zona.</li>
+            <li>Calcolo diretto in <strong>numero di operai medi/giorno</strong> (senza vincoli rigidi a squadre fisse).</li>
+            <li>Curve cumulative e campane mensili per individuare subito picchi o buchi produttivi.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Livello 4 (Dettaglio cSbCat &amp; Lotti)</h3>
+          <ul>
+            <li><strong>Opzione A (<code>DL_PROPOSTA_LIV4</code>):</strong> sub-categorie reali <code>cSbCat</code> con riferimento al Livello 3 (<code>SOA</code>).</li>
+            <li><strong>Opzione B (<code>DL_PROPOSTA_LIV4_ZONE</code>):</strong> incrocio massimo <em>Piano &times; Lotto &times; cSbCat</em> da <code>Matrice_Lotti_Superfici</code>.</li>
+            <li>Entrambe su <strong>1 sola pagina A3</strong> auto-orientata con totali <strong><code>TOT &euro;/mese</code></strong> e <strong><code>OP./GG</code></strong>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note-box">
+        <strong>Grafici 100% nativi Excel:</strong> tutti i grafici presenti nei report PDF sono oggetti <code>ChartObject</code> nativi di Microsoft Excel e restano quindi modificabili e collegati alle tabelle nei file <code>.xlsx</code> consegnati.
+      </div>
+      <div class="gallery-2">
+        <figure class="fig">
+          <img src="img/v4_rett_flowline_eur.jpg" alt="Curve Flowline Importi Mensili e Materiali">
+          <figcaption><strong>Esempio 1 (anonimo):</strong> Importi mensili per categoria SOA (barre impilate) con curve di TOTALE e incidenza Materiali (&euro;/mese).</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="img/v4_rett_flowline_op.jpg" alt="Curve Flowline Operai Medi Giorno">
+          <figcaption><strong>Esempio 1 (anonimo):</strong> Operai medi/giorno per categoria SOA (barre impilate = totale presenze di cantiere) fino alla chiusura contrattuale.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="due-parti" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Documentazione in 2 Parti Nettamente Separate</h2>
+        <p>Stile editoriale rigoroso (sfondo bianco, blu istituzionale, evidenziate solo le criticit&agrave; essenziali): ogni destinatario riceve esattamente le informazioni di cui ha bisogno.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="part-badge">Parte I &middot; Committente &amp; RUP</div>
+          <h3>Quadro Complessivo di Contratto (Inizio &rarr; Fine)</h3>
+          <ul>
+            <li>Sintesi Contratto, SAL emessi e indici EVM (SPI / SV).</li>
+            <li>Curve a S complete di Lavori, Manodopera e Materiali con barre mensili e Curva Teorica P50.</li>
+            <li>Verifica DURC di Congruit&agrave; (D.M. 143/2021), Pareto ABC Forniture e Time Impact Analysis / Penali Art. 126.</li>
+            <li>Moduli automatici Bolle DDT / Mela Works e Sostenibilit&agrave; CAM / LEED (attivati solo se presenti).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="part-badge">Parte II &middot; Impresa &amp; Cantiere</div>
+          <h3>Piano &amp; Proposta Opere a Finire (Data Stato &rarr; Fine)</h3>
+          <ul>
+            <li><strong>Valutazione 14 Punti DCMA (italiano):</strong> Proposta Planner vs Crono Impresa sulle sole opere residue.</li>
+            <li><strong>Curve a S Residue &amp; Monte Carlo:</strong> bande P10/P50/P85 per Piano, operai/gg e Top forniture critiche.</li>
+            <li><strong>Diagrammi Esecutivi A3:</strong> 1 sola pagina auto-orientata (orizzontale o verticale) con <code>TOT &euro;/mese</code> e <code>OP./GG</code>.</li>
+            <li><strong>Allegati Operativi:</strong> Note Capocantiere / Impresa (2 pag.) e Scheda Intervista rapida (2 fogli A4).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="suite">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Mappa Interattiva dei 5 Moduli della Suite</h2>
+        <p>Seleziona un gruppo del Ribbon per esplorare i comandi operativi di <strong>ExcelSuite Project Control</strong>.</p>
+      </div>
+      <div class="menu-tabs" role="tablist">
+        <button class="menu-tab active" onclick="showTab(0, this)"><strong>1. Avvio &amp; Input</strong><span>3 Aree, .xpwe, .mpp</span></button>
+        <button class="menu-tab" onclick="showTab(1, this)"><strong>2. Tempi &amp; Flowline</strong><span>UNI 8290, DCMA, Liv. 4</span></button>
+        <button class="menu-tab" onclick="showTab(2, this)"><strong>3. Cantiere &amp; Analisi</strong><span>Intervista, DURC, TIA</span></button>
+        <button class="menu-tab" onclick="showTab(3, this)"><strong>4. Stampa &amp; PDF</strong><span>Fascicolo 2 Parti, A3</span></button>
+        <button class="menu-tab" onclick="showTab(4, this)"><strong>5. Sistema &amp; QA</strong><span>Parametri, Backup, Audit</span></button>
+      </div>
+      <div class="menu-panel" id="menuPanel"></div>
+    </div>
+  </section>
+
+  <section id="casi-studio" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Esempi Reali in Forma Anonima (Aggiornamento 20/12/2026)</h2>
+        <p>Per tutela della riservatezza, i tre cantieri reali sono presentati come <strong>Esempio 1</strong>, <strong>Esempio 2</strong> ed <strong>Esempio 3</strong>, tutti con quadratura contabile certificata a <strong>0,00 &euro;</strong>.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th>Caso Reale (Anonimo)</th>
+              <th class="num">Contratto</th>
+              <th class="num">Opere a Finire</th>
+              <th class="num">U-GG</th>
+              <th>Finestra</th>
+              <th>Livello 4 &amp; Zone</th>
+              <th>A3 / Scarto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Esempio 1 &ndash; Restauro Monumentale</strong><br><small>Edificio pubblico storico &middot; CPI / Impianti</small></td>
+              <td class="num">3.835.739 &euro;</td>
+              <td class="num"><strong>1.263.986,48 &euro;</strong></td>
+              <td class="num">2.527,9</td>
+              <td>dic-26 &rarr; mag-27<br>(6 mesi)</td>
+              <td><strong>Opz. A:</strong> 93 <code>cSbCat</code><br><strong>Opz. B:</strong> 224 righe Piano &times; Lotto</td>
+              <td><span class="ok">Verticale auto</span><br>Scarto 0,00 &euro;</td>
+            </tr>
+            <tr>
+              <td><strong>Esempio 2 &ndash; Ristrutturazione Complessa</strong><br><small>Edilizia sanitaria / residenziale + Mela/DDT</small></td>
+              <td class="num">7.226.332 &euro;</td>
+              <td class="num"><strong>3.688.927,78 &euro;</strong></td>
+              <td class="num">7.377,5</td>
+              <td>nov-26 &rarr; ott-27<br>(12 mesi)</td>
+              <td><strong>Opz. A:</strong> 43 <code>cSbCat</code><br>(OG1, OS28, OS30, SIC)</td>
+              <td><span class="ok">Orizzontale auto</span><br>Scarto 0,00 &euro;</td>
+            </tr>
+            <tr>
+              <td><strong>Esempio 3 &ndash; Edificio Pubblico LEED/CAM</strong><br><small>Ristrutturazione sostenibile certificata</small></td>
+              <td class="num">4.896.266 &euro;</td>
+              <td class="num"><strong>3.014.513,36 &euro;</strong></td>
+              <td class="num">6.029,4</td>
+              <td>nov-26 &rarr; apr-27<br>(6 mesi)</td>
+              <td><strong>Opz. A:</strong> 41 <code>cSbCat</code><br>+ registro LEED/CAM</td>
+              <td><span class="ok">Verticale auto</span><br>Scarto 0,00 &euro;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gallery-2">
+        <figure class="fig">
+          <img src="img/v4_anon_dcma_tab.jpg" alt="Valutazione 14 Punti DCMA anonima">
+          <figcaption><strong>Esempio 1 (anonimo):</strong> Confronto 14 Criteri DCMA sulle sole opere a finire tra Proposta Planner (100,0%) e programma impresa (66,7%).</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="img/v4_anon_mc_chart.jpg" alt="Monte Carlo e Gantt per Piano anonimo">
+          <figcaption><strong>Esempio 1 (anonimo):</strong> Piani aperti geolocalizzati dal CME, Gantt per Piano e Curva a S con bande Monte Carlo P10 / P50 / P85.</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="img/v4_vm_liv4_a3.jpg" alt="Diagramma esecutivo A3 orizzontale Esempio 2">
+          <figcaption><strong>Esempio 2 (anonimo):</strong> Diagramma esecutivo A3 <em>orizzontale automatico</em> (43 sub-categorie su 12 mesi, <code>OK 0,00 &euro;</code>).</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="img/v4_rett_liv4_a3_vert.jpg" alt="Diagramma esecutivo A3 verticale Esempio 1">
+          <figcaption><strong>Esempio 1 (anonimo):</strong> Diagramma esecutivo A3 <em>verticale automatico</em> (93 sub-categorie su 6 mesi, <code>OK 0,00 &euro;</code>).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contatti">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Contatti &amp; Studio Tecnico</h2>
+        <p>Disponibile per una breve demo online o per una prova concreta su un tuo computo metrico e cronoprogramma.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 style="color:var(--navy); margin-bottom:10px;">Ing. Aldo Celano &mdash; Project Planner</h3>
+          <p><strong>Libero Professionista</strong> &middot; Ordine degli Ingegneri della Provincia di Torino n. <strong>5781W</strong></p>
+          <p style="margin-top:8px;">Corso Sebastopoli 294/a &ndash; 10136 Torino (TO)</p>
+          <p>Telefono: <strong>+39 335 7874096</strong></p>
+          <p>Sito web: <a href="https://workingbeyond.studiocelano.com" style="color:var(--navy); font-weight:700;">workingbeyond.studiocelano.com</a></p>
+          <p style="margin-top:8px; color:var(--muted); font-size:0.86rem;">C.F. CLNLDA61S29D513F &middot; P.IVA 05630020013</p>
+        </div>
+        <div class="card">
+          <h3>Documentazione Tecnica Scaricabile</h3>
+          <ul>
+            <li><a href="docs/Brochure_WorkingBeyond_Colleghi_2026.pdf" style="color:var(--navy); font-weight:600;">Brochure Completa Working Beyond (PDF 8 Pag., anonima)</a></li>
+            <li><a href="docs/Guida_Utilizzo_ExcelSuite_WorkingBeyond.pdf" style="color:var(--navy); font-weight:600;">Guida Completa all&rsquo;Utilizzo &amp; Mappa Menu (PDF)</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div><strong>WORKING BEYOND</strong> &mdash; Studio Tecnico Ing. Aldo Celano &middot; Ordine Ingegneri Prov. Torino n. 5781W &middot; <a href="https://workingbeyond.studiocelano.com">workingbeyond.studiocelano.com</a></div>
+    <div class="art13">Informativa art. 13 Codice Deontologico: L&rsquo;uso di sistemi di IA &egrave; limitato ad attivit&agrave; di supporto strumentale. Le prestazioni sono garantite quale risultato prevalente dell&rsquo;ingegno e della diretta responsabilit&agrave; professionale.</div>
+  </div>
+</footer>
+
+<script>
+const PANELS = [
+  {
+    title: "1. AVVIO & INPUT DATI — Acquisizione Certificata 0,00 €",
+    items: [
+      "<strong>Commessa &amp; File:</strong> Wizard Nuova Commessa (3 Aree <code>idb*/usr*/odb*</code>), snapshot datati e controlli preventivi.",
+      "<strong>Suite PV_* (9 Colonne):</strong> Tracciato canonico unificato (Numero, Tariffa, Categoria, Descrizione, UM, Q.t&agrave;, PU, Importo, %MO).",
+      "<strong>Import Contrattuali:</strong> Lettura diretta <code>.xpwe</code> XML, Excel e MS Project <code>.mpp</code> con quadratura a 0,00 &euro;.",
+      "<strong>Dati di Cantiere:</strong> Caricamento SAL, Target PVT, Bolle DDT e presenze reali Mela Works."
+    ]
+  },
+  {
+    title: "2. TEMPI, FLOWLINE & LIVELLO 4 — UNI 8290-1 & DCMA 14-Point",
+    items: [
+      "<strong>Motore Flowline (Operai):</strong> Solo opere a finire con continuit&agrave; per categoria SOA e sequenza UNI 8290-1.",
+      "<strong>Livello 3 &amp; Livello 4 (A / B):</strong> Sub-categorie <code>cSbCat</code> e incrocio Piano &times; Lotto con <code>Matrice_Lotti_Superfici</code>.",
+      "<strong>Audit DCMA 14-Point:</strong> Confronto certificato tra Proposta Planner e cronoprogramma dell&rsquo;impresa sulle sole voci residue.",
+      "<strong>Monte Carlo &amp; Curve a S:</strong> Bande P10/P50/P85, PageRank, Resilienza R e tripletta Flowline (importi, materiali, operai)."
+    ]
+  },
+  {
+    title: "3. CANTIERE, RUOLI & ANALISI — Presidio Operativo & D.Lgs. 36/2023",
+    items: [
+      "<strong>Intervista Capocantiere:</strong> Scheda 2 fogli A4 (5 minuti/settimana) sulle sole lavorazioni aperte con menu a tendina.",
+      "<strong>Viste per Ruolo:</strong> Pagine leggere dedicate a Capocantiere, Direzione Lavori, Committente/RUP e Multi-Lotto.",
+      "<strong>Normativa &amp; Rischi:</strong> DURC Congruit&agrave; D.M. 143/2021, Pareto Fuzzy Forniture, TIA &amp; Penali Art. 126, Art. 60 e Riserve Art. 210.",
+      "<strong>BIM 4D/5D &amp; CAM/LEED:</strong> Semaforo approvvigionamenti critici a lungo lead-time e verifiche documentali CAM/LEED."
+    ]
+  },
+  {
+    title: "4. STAMPA & REPORT PDF — 2 Parti Separate & Diagrammi A3",
+    items: [
+      "<strong>Fascicolo DL Completo:</strong> Parte I (Quadro Complessivo) + Parte II (Solo Opere a Finire) in PDF e Excel nativo.",
+      "<strong>Diagrammi Esecutivi A3:</strong> 1 sola pagina auto-orientata (orizzontale o verticale) con <code>TOT &euro;/mese</code> e <code>OP./GG</code>.",
+      "<strong>Note Dedicate (2 Pag.):</strong> Nota Operativa Capocantiere, Nota Direzionale Impresa e Scheda LEED/CAM.",
+      "<strong>Chiusura Lavori:</strong> Fascicolo Collaudo, Conto Finale All. II.14 e Piano di Manutenzione PVM (Art. 38)."
+    ]
+  },
+  {
+    title: "5. SISTEMA & QA — Governance, Backup & Diagnostica",
+    items: [
+      "<strong>Configurazione &amp; DB:</strong> Parametri globali commessa, inizializzazione uniforme 3 Aree e gestione licenza.",
+      "<strong>Backup &amp; Ripristino:</strong> Snapshot automatici dei file <code>idb*</code> con rotazione e ripristino rapido.",
+      "<strong>Preflight Check &amp; Log:</strong> Controlli preventivi prima dell&rsquo;esecuzione e registro delle operazioni.",
+      "<strong>Diagnostica &amp; Menu:</strong> Suite QA e rigenerazione istantanea Ribbon/Menu e scorciatoie da tastiera."
+    ]
+  }
+];
+function showTab(i, btn) {
+  document.querySelectorAll('.menu-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const p = PANELS[i];
+  document.getElementById('menuPanel').innerHTML =
+    '<h3>' + p.title + '</h3><ul class="menu-list">' + p.items.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+}
+showTab(0, document.querySelector('.menu-tab'));
+</script>
+</body>
+</html>
